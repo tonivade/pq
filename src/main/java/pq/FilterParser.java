@@ -201,7 +201,7 @@ final class FilterParser extends GrammarDefinition {
           };
         }
         case Expression(var left, var operator, var right) ->
-          new TypedExpression<T>(left.apply(schema), operator, right.apply(schema));
+          new TypedExpression<>(left.apply(schema), operator, right.apply(schema));
         case NotExpression(var inner) -> new TypedNotExpression<>(inner.apply(schema));
         case NullExpression _ -> new TypedNullExpression<>();
       };
